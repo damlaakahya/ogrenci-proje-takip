@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Proje Takip Sistemi</title>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=IyXCtwK3m_85A68YC5wGJL1bS6DZpL_mQTCXW0hScqtJYsRAcq_qSzpt12RZQdQE96kN-5y09-naVhO2cvSB_ogdcf1SelXT7nGEgJCeHapk1iaK-LN4dKf3obkjmTpn0St88NYuWOuS87YAiVbyHRZiNU6IN-kpsRsvIaX-Q0gjmbB-npLHZZk_1uPQhe2U" charset="UTF-8"></script><style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background-color: #f2f4f7;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #2b2b2b;
+        }
+
+        .sayfa {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin: 0 0 4px 0;
+        }
+
+        .alt_yazi {
+            font-size: 13px;
+            color: #6b7280;
+            margin: 0 0 20px 0;
+        }
+
+        .kutu {
+            background-color: #ffffff;
+            border: 1px solid #dcdfe4;
+            border-radius: 6px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .kutu h2 {
+            font-size: 15px;
+            margin: 0 0 14px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eceef1;
+        }
+
+        .satir {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+            color: #4b5563;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 8px 10px;
+            font-size: 14px;
+            font-family: inherit;
+            border: 1px solid #cfd4da;
+            border-radius: 4px;
+            background-color: #ffffff;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .dugme {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-family: inherit;
+            border: 1px solid #2f6fb0;
+            border-radius: 4px;
+            background-color: #2f6fb0;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .dugme:hover {
+            background-color: #275d94;
+        }
+
+        .dugme_sil {
+            border-color: #b04a4a;
+            background-color: #b04a4a;
+        }
+
+        .dugme_sil:hover {
+            background-color: #943d3d;
+        }
+
+        .dugme_kucuk {
+            padding: 5px 10px;
+            font-size: 13px;
+        }
+
+        .mesaj {
+            padding: 10px 12px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            border: 1px solid #b7d3b0;
+            border-radius: 4px;
+            background-color: #eef7ec;
+            color: #2f5b28;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            text-align: left;
+            padding: 9px 8px;
+            background-color: #f7f8fa;
+            border-bottom: 1px solid #dcdfe4;
+            font-weight: bold;
+            color: #4b5563;
+        }
+
+        td {
+            padding: 9px 8px;
+            border-bottom: 1px solid #eceef1;
+            vertical-align: middle;
+        }
+
+        .etiket {
+            display: inline-block;
+            padding: 3px 9px;
+            font-size: 12px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .etiket_bekliyor {
+            background-color: #f0f0f0;
+            color: #555555;
+        }
+
+        .etiket_devam {
+            background-color: #fdf1d8;
+            color: #8a6100;
+        }
+
+        .etiket_bitti {
+            background-color: #e3f3e0;
+            color: #2f5b28;
+        }
+
+        .islem_alani {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+        }
+
+        .islem_alani form {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            margin: 0;
+        }
+
+        .islem_alani select {
+            width: auto;
+            padding: 5px 6px;
+            font-size: 13px;
+        }
+
+        td.son_sutun {
+            white-space: nowrap;
+        }
+
+        .bos_mesaj {
+            padding: 20px 0;
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .tarih {
+            color: #6b7280;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="sayfa">
+        <h1>Öğrenci Proje Takip Sistemi</h1>
+        <p class="alt_yazi">Dönem projelerini ekle, durumunu güncelle ve takip et.</p>
+
+        {% with mesajlar = get_flashed_messages() %}
+            {% if mesajlar %}
+                {% for mesaj in mesajlar %}
+                    <div class="mesaj">{{ mesaj }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="kutu">
+            <h2>Yeni Proje Ekle</h2>
+            <form action="{{ url_for('proje_ekle') }}" method="POST">
+                <div class="satir">
+                    <label for="baslik">Proje Başlığı</label>
+                    <input type="text" id="baslik" name="baslik" maxlength="120" placeholder="Örn: Kütüphane Otomasyonu">
+                </div>
+                <div class="satir">
+                    <label for="aciklama">Açıklama</label>
+                    <textarea id="aciklama" name="aciklama" placeholder="Projenin konusunu kısaca yaz"></textarea>
+                </div>
+                <div class="satir">
+                    <label for="durum">Durum</label>
+                    <select id="durum" name="durum">
+                        {% for durum in durumlar %}
+                            <option value="{{ durum }}">{{ durum }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="dugme">Projeyi Kaydet</button>
+            </form>
+        </div>
+
+        <div class="kutu">
+            <h2>Proje Listesi</h2>
+
+            {% if projeler %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Başlık</th>
+                            <th>Açıklama</th>
+                            <th>Durum</th>
+                            <th>Tarih</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for id, baslik, aciklama, durum, tarih in projeler %}
+                            <tr>
+                                <td>{{ id }}</td>
+                                <td>{{ baslik }}</td>
+                                <td>{{ aciklama }}</td>
+                                <td>
+                                    {% if durum == "Başlanmadı" %}
+                                        <span class="etiket etiket_bekliyor">{{ durum }}</span>
+                                    {% elif durum == "Devam Ediyor" %}
+                                        <span class="etiket etiket_devam">{{ durum }}</span>
+                                    {% else %}
+                                        <span class="etiket etiket_bitti">{{ durum }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="tarih">{{ tarih }}</td>
+                                <td class="son_sutun">
+                                    <div class="islem_alani">
+                                        <form action="{{ url_for('durum_guncelle', proje_id=id) }}" method="POST">
+                                            <select name="durum">
+                                                {% for secenek in durumlar %}
+                                                    {% if secenek == durum %}
+                                                        <option value="{{ secenek }}" selected>{{ secenek }}</option>
+                                                    {% else %}
+                                                        <option value="{{ secenek }}">{{ secenek }}</option>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </select>
+                                            <button type="submit" class="dugme dugme_kucuk">Güncelle</button>
+                                        </form>
+                                        <form action="{{ url_for('proje_sil', proje_id=id) }}" method="POST">
+                                            <button type="submit" class="dugme dugme_sil dugme_kucuk">Sil</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="bos_mesaj">Henüz proje eklenmedi. Yukarıdaki formdan ilk projeni ekleyebilirsin.</p>
+            {% endif %}
+        </div>
+    </div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"f0f03d0605bf45f1a3b17cf7d5e6861f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

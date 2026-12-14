@@ -22,7 +22,7 @@ def projeleri_getir():
 @uygulama.route("/")
 def ana_sayfa():
     proje_listesi = projeleri_getir()
-    return render_template("ana_sayfa.html", projeler=proje_listesi, durumlar=DURUMLAR)
+    return render_template("index.html", projeler=proje_listesi, durumlar=DURUMLAR)
 
 
 @uygulama.route("/ekle", methods=["POST"])
